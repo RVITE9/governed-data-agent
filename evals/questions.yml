@@ -1,0 +1,53 @@
+# Questions the agent must get right before any change to the prompt or the catalog ships.
+# Each case checks the decision and the parts of the plan that matter, not the exact wording.
+
+cases:
+  - question: What was net revenue by region in 2025?
+    decision: answer
+    metrics: [net_revenue]
+    group_by: [region]
+    date_from: "2025-01-01"
+    date_to: "2025-12-31"
+
+  - question: ¿Cuántas unidades vendimos en Jalisco el año pasado?
+    decision: answer
+    metrics: [volume_units]
+    filters: {state: [Jalisco]}
+    date_from: "2025-01-01"
+    date_to: "2025-12-31"
+
+  - question: Top 5 states by volume in Q4 2025, traditional trade only
+    decision: answer
+    metrics: [volume_units]
+    group_by: [state]
+    filters: {channel: [Traditional trade]}
+    limit: 5
+
+  - question: How did the average ticket move month by month in 2025?
+    decision: answer
+    metrics: [avg_order_value]
+    group_by: [month]
+
+  - question: Discount rate by channel
+    decision: answer
+    metrics: [discount_rate]
+    group_by: [channel]
+
+  - question: How many customers bought from us in e-commerce last quarter?
+    decision: answer
+    metrics: [active_customers]
+    filters: {channel: [E-commerce]}
+    date_from: "2025-10-01"
+    date_to: "2025-12-31"
+
+  - question: What is our gross margin by brand?
+    decision: out_of_scope
+
+  - question: Forecast next quarter's revenue
+    decision: out_of_scope
+
+  - question: Which customer bought the most in Puebla?
+    decision: out_of_scope
+
+  - question: How are sales doing?
+    decision: clarify

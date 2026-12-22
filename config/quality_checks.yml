@@ -1,0 +1,64 @@
+# Data quality rules for the gold layer.
+# severity: error   -> the run is not certified and the agent says so in every answer
+# severity: warning -> recorded and reported, does not block
+
+checks:
+  - name: fct_sales_line_id_unique
+    type: unique
+    table: gold.fct_sales
+    column: line_id
+    severity: error
+
+  - name: fct_sales_no_null_keys
+    type: not_null
+    table: gold.fct_sales
+    columns: [order_id, order_date, customer_id, sku]
+    severity: error
+
+  - name: fct_sales_customer_exists
+    type: relationship
+    table: gold.fct_sales
+    column: customer_id
+    references: gold.dim_customer.customer_id
+    severity: error
+
+  - name: fct_sales_product_exists
+    type: relationship
+    table: gold.fct_sales
+    column: sku
+    references: gold.dim_product.sku
+    severity: error
+
+  - name: fct_sales_positive_quantity
+    type: expression
+    table: gold.fct_sales
+    condition: quantity > 0
+    severity: error
+
+  - name: fct_sales_net_not_above_gross
+    type: expression
+    table: gold.fct_sales
+    condition: net_amount <= gross_amount
+    severity: error
+
+  - name: dim_customer_channel_accepted
+    type: accepted_values
+    table: gold.dim_customer
+    column: channel
+    values: [Modern trade, Traditional trade, On-premise, E-commerce]
+    severity: error
+
+  # Reconciliation: delivered revenue in gold must match silver to the cent.
+  - name: revenue_reconciles_silver_to_gold
+    type: reconciliation
+    left: SELECT SUM(ROUND(quantity * unit_price * (1 - discount_pct), 2)) FROM silver.order_lines WHERE status = 'DELIVERED'
+    right: SELECT SUM(net_amount) FROM gold.fct_sales
+    tolerance: 0.01
+    severity: error
+
+  # Quarantine above 2% of source lines usually means a broken extract.
+  - name: quarantine_rate_below_2pct
+    type: threshold
+    sql: SELECT 100.0 * (SELECT COUNT(*) FROM silver.quarantine) / (SELECT COUNT(DISTINCT line_id) FROM bronze.order_lines)
+    max: 2.0
+    severity: warning

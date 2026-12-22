@@ -1,0 +1,15 @@
+# Who can see what. Applied by the compiler on every question,
+# so the model never decides access on its own.
+
+roles:
+  executive:
+    description: Full view of every metric and region.
+
+  regional_manager_norte:
+    description: Sees only the Norte region.
+    row_filters:
+      region: [Norte]
+
+  commercial_analyst:
+    description: All regions, but not discount data, which Revenue Management keeps restricted.
+    denied_metrics: [discount_rate]

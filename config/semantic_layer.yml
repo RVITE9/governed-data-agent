@@ -1,0 +1,71 @@
+# The only vocabulary the agent is allowed to use.
+# Every metric has one definition, one owner and one source.
+# If a question needs something that is not here, the agent says so instead of improvising.
+
+source: |
+  gold.fct_sales f
+  JOIN gold.dim_customer c ON f.customer_id = c.customer_id
+  JOIN gold.dim_product p ON f.sku = p.sku
+  JOIN gold.dim_date d ON f.order_date = d.date
+
+date_column: f.order_date
+
+metrics:
+  net_revenue:
+    label: Net revenue
+    sql: SUM(f.net_amount)
+    format: currency
+    owner: Finance
+    description: Invoiced value after discounts, delivered orders only. Cancelled orders are excluded.
+
+  gross_revenue:
+    label: Gross revenue
+    sql: SUM(f.gross_amount)
+    format: currency
+    owner: Finance
+    description: Quantity times unit price before discounts, delivered orders only.
+
+  discount_rate:
+    label: Discount rate
+    sql: SUM(f.discount_amount) / NULLIF(SUM(f.gross_amount), 0)
+    format: percent
+    owner: Revenue Management
+    description: Discounts as a share of gross revenue.
+
+  volume_units:
+    label: Volume (units)
+    sql: SUM(f.quantity)
+    format: integer
+    owner: Sales Operations
+    description: Units delivered.
+
+  orders:
+    label: Orders
+    sql: COUNT(DISTINCT f.order_id)
+    format: integer
+    owner: Sales Operations
+    description: Distinct delivered orders.
+
+  avg_order_value:
+    label: Average order value
+    sql: SUM(f.net_amount) / NULLIF(COUNT(DISTINCT f.order_id), 0)
+    format: currency
+    owner: Finance
+    description: Net revenue divided by delivered orders.
+
+  active_customers:
+    label: Active customers
+    sql: COUNT(DISTINCT f.customer_id)
+    format: integer
+    owner: Sales Operations
+    description: Customers with at least one delivered order in the period.
+
+dimensions:
+  year:     {label: Year, sql: d.year}
+  quarter:  {label: Quarter, sql: d.quarter}
+  month:    {label: Month, sql: d.month}
+  region:   {label: Region, sql: c.region}
+  state:    {label: State, sql: c.state}
+  channel:  {label: Channel, sql: c.channel}
+  brand:    {label: Brand, sql: p.brand}
+  category: {label: Category, sql: p.category}

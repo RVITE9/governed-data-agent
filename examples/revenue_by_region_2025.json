@@ -1,0 +1,12 @@
+{
+  "decision": "answer",
+  "metrics": ["net_revenue", "orders", "avg_order_value"],
+  "group_by": ["region"],
+  "filters": [],
+  "date_from": "2025-01-01",
+  "date_to": "2025-12-31",
+  "order_by": "net_revenue",
+  "order_direction": "desc",
+  "limit": null,
+  "note": "Net revenue, orders and average order value by region for 2025."
+}
