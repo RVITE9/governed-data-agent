@@ -1,4 +1,4 @@
-# Architecture notes
+# Design decisions
 
 These are the decisions that shape the project and why I made them. Most of them come from running data platforms where the hard part was never the technology, it was getting everyone to trust the same number.
 

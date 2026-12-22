@@ -5,3 +5,4 @@ data/bronze/
 data/*.duckdb
 data/*.duckdb.wal
 .env
+book/build/

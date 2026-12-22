@@ -1,0 +1,18 @@
+[book]
+title = "Governed Data Agent"
+description = "How a governed data foundation and a narrow AI planner produce numbers leadership can trust."
+authors = ["Raymundo Vite"]
+language = "en"
+src = "src"
+
+[build]
+build-dir = "build"
+create-missing = false
+
+[output.html]
+default-theme = "light"
+preferred-dark-theme = "navy"
+no-section-label = false
+
+[output.html.search]
+enable = true

@@ -50,14 +50,14 @@ Every answer says what was understood, how each metric is defined, who owns it, 
 4. **Planner.** Claude reads the question and returns a structured plan constrained to that vocabulary. If the question needs something the catalog doesn't have (margin, forecasts, individual customers) it says so. If the question is ambiguous it asks.
 5. **Compiler.** Code validates the plan, matches filter values to what actually exists, applies the caller's access policy and builds parameterized SQL. Row-level security is added after the plan and the plan cannot remove it.
 
-The design decisions and their trade-offs are in [docs/architecture.md](docs/architecture.md).
+The full explanation, including the metric catalog, the quality rules and the design decisions, is in the project book under [`book/`](book/src/SUMMARY.md). The catalog chapters are generated from `config/`, so the documentation cannot drift from what the code enforces.
 
 ## Run it
 
 ```bash
 pip install -r requirements.txt
 python -m gda.pipeline          # builds bronze, silver, gold and runs the quality checks
-python -m pytest                # 17 tests, no API calls
+python -m pytest                # tests, no API calls
 python ask.py --plan examples/revenue_by_region_2025.json      # runs a saved plan, no API call
 ```
 
@@ -91,7 +91,7 @@ gda/          pipeline, quality runner, compiler, planner, answer formatting
 evals/        question set and scorer for the planner
 tests/        governance and planner tests
 examples/     saved query plans
-docs/         architecture notes
+book/         project book (mdBook); catalog chapters generated from config/
 ```
 
 ## About the data
