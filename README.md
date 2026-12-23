@@ -52,6 +52,8 @@ Every answer says what was understood, how each metric is defined, who owns it, 
 
 The full explanation, including the metric catalog, the quality rules and the design decisions, is in the project book under [`book/`](book/src/SUMMARY.md). The catalog chapters are generated from `config/`, so the documentation cannot drift from what the code enforces.
 
+DMBOK map: [how this project maps to the DAMA-DMBOK knowledge areas](https://github.com/RVITE9/RVITE9/blob/main/dmbok-alignment.md), next to the other reference project.
+
 ## Run it
 
 ```bash
